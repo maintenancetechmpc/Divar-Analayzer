@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#152238"><meta name="description" content="ابزار جمع‌آوری و رتبه‌بندی آگهی‌های خودرو دیوار">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>تحلیل‌گر آگهی خودرو</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172033;background:#f3f5f8}*{box-sizing:border-box}body{margin:0}header{background:#152238;color:white;padding:20px 16px 18px}h1{font-size:21px;margin:0 0 7px}header p{font-size:12px;opacity:.85;margin:0}.wrap{max-width:850px;margin:auto;padding:14px}.card{background:white;border:1px solid #e1e6ee;border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #1020400a}h2{font-size:16px;margin:0 0 10px}.muted{color:#687386;font-size:12px;line-height:1.8}.btn{border:0;border-radius:10px;padding:12px 14px;background:#1d65d8;color:white;font-size:14px;font-weight:bold;cursor:pointer}.btn.secondary{background:#eaf1fc;color:#174c9c}.btn.dark{background:#26354d}.btn.danger{background:#fff0ef;color:#a52b24}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.field{width:100%;border:1px solid #d5dce7;border-radius:10px;padding:11px;font:14px Tahoma;margin:5px 0;background:white}textarea.field{min-height:115px;resize:vertical}.stat{display:flex;gap:8px}.stat div{background:#f0f4fa;border-radius:10px;padding:10px;flex:1;text-align:center}.stat b{font-size:21px;display:block}.listing{border-top:1px solid #edf0f4;padding:12px 0}.listing strong{font-size:14px}.tag{display:inline-block;background:#eef3fb;color:#35547e;border-radius:20px;padding:4px 8px;font-size:11px;margin:4px 2px}.top{background:#e8f7ef;color:#17653a}.warn{background:#fff5df;color:#81570b}.small{font-size:11px}.hidden{display:none}a{color:#165cc0;word-break:break-all}
+</style></head>
+<body>
+<header><h1>تحلیل‌گر آگهی خودرو دیوار</h1><p>جمع‌آوری سریع آگهی‌ها، حذف تکراری‌ها و آماده‌سازی داده برای تحلیل ChatGPT</p></header>
+<main class="wrap">
+<section class="card"><div class="stat"><div><b id="count">۰</b><span class="muted">آگهی ثبت‌شده</span></div><div><b id="filters">۰</b><span class="muted">مجموعه جست‌وجو</span></div></div></section>
+<section class="card"><h2>۱) ورود اطلاعات از دیوار</h2><p class="muted">روش الف: در Chrome صفحه نتایج دیوار را باز کن، بوکمارک استخراج‌گر را اجرا کن و متن کپی‌شده را اینجا بچسبان. روش ب: از اپ دیوار، آگهی را Share کن و این برنامه را انتخاب کن؛ یا لینک/متن اشتراک‌گذاری را اینجا وارد کن.</p>
+<textarea id="paste" class="field" placeholder="متن کپی‌شده از استخراج‌گر، لینک آگهی‌ها یا متن اشتراک‌گذاری را اینجا وارد کن..."></textarea>
+<div class="row"><button class="btn" id="add">افزودن اطلاعات</button><button class="btn secondary" id="newset">شروع مجموعه جست‌وجوی جدید</button></div>
+<p id="msg" class="muted" aria-live="polite"></p></section>
+<section class="card"><h2>۲) استخراج از Chrome (بوکمارکلت)</h2><p class="muted">این کد را یک‌بار به‌عنوان بوکمارک ذخیره کن. سپس در صفحه نتایج دیوار، بوکمارک را اجرا کن. استخراج فقط از کارت‌هایی انجام می‌شود که در صفحه بارگذاری شده‌اند؛ برای نتایج بیشتر تا پایین صفحه اسکرول کن.</p>
+<button class="btn secondary" id="copyBookmark">کپی کد استخراج‌گر</button>
+<p class="muted">ساخت بوکمارک در Chrome اندروید: هر صفحه‌ای را بوکمارک کن ← ویرایش بوکمارک ← نام «استخراج دیوار» ← آدرس را با کد کپی‌شده جایگزین کن. هنگام اجرای آن باید صفحه نتایج دیوار باز باشد.</p></section>
+<section class="card"><h2>۳) خروجی برای تحلیل</h2><p class="muted">خروجی متنی را در ChatGPT بفرست. فایل CSV هم برای نگهداری یا بازکردن در اکسل قابل دریافت است.</p><div class="row"><button class="btn" id="copyOut">کپی گزارش برای ChatGPT</button><button class="btn secondary" id="csv">دانلود CSV</button></div><div class="row" style="margin-top:8px"><button class="btn dark" id="shareOut">اشتراک‌گذاری گزارش</button><button class="btn danger" id="clear">پاک‌کردن همه داده‌ها</button></div></section>
+<section class="card"><h2>۴) آگهی‌های جمع‌آوری‌شده</h2><div id="items" class="muted">هنوز آگهی‌ای ثبت نشده است.</div></section>
+<section class="card"><h2>نکات مهم</h2><p class="muted">این ابزار داده‌های قابل‌مشاهده یا متنی را که خودت به اشتراک می‌گذاری جمع‌آوری می‌کند؛ وارد حساب دیوار نمی‌شود، از محدودیت‌های دسترسی عبور نمی‌کند و قیمت/کارکرد ناقص را حدس نمی‌زند. پیش از خرید، قیمت و وضعیت خودرو باید با فروشنده و کارشناس بررسی شود. اطلاعات در حافظه همین مرورگر ذخیره می‌شود.</p></section>
+</main>
+<script>
+const KEY='divarAnalyzerV1';let data=JSON.parse(localStorage.getItem(KEY)||'{"sets":[],"active":0}');if(!data.sets.length)data.sets=[{name:'جست‌وجوی ۱',items:[]}];
+const $=id=>document.getElementById(id), fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function current(){return data.sets[data.active].items}
+function digits(s){return (s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function parseLines(raw){let out=[];
+let blocks=/\n\s*\d+\)\s/.test(raw)?raw.split(/\n\s*(?=\d+\)\s)/):raw.split(/(?=https?:\/\/)/g).filter(x=>/https?:\/\//.test(x));
+if(!blocks.length)blocks=[raw];
+for(const b of blocks){let url=(b.match(/https?:\/\/[^\s]+/)||[])[0]||'';let clean=b.replace(/^\s*\d+\)\s*/,'').replace(url,'').trim();if(!clean&&!url)continue;
+let t=digits(clean),price=(t.match(/(?:قیمت|تومان)?\s*([0-9][0-9,\.]{5,})\s*(?:تومان)?/i)||[])[1]||'';
+let km=(t.match(/([0-9][0-9,]*)\s*(?:کیلومتر|km)/i)||[])[1]||'';
+let year=(t.match(/(?:مدل|سال)\s*[:：]?\s*(13[89][0-9]|14[0-9]{2}|20[0-9]{2})/)||[])[1]||'';
+out.push({title:clean.split('\n')[0]||'آگهی دیوار',text:clean,url,price:price.replace(/[,\.]/g,''),km:km.replace(/,/g,''),year,source:'ورود دستی/اشتراک‌گذاری'});
+}return out}
+function addRecords(arr){let n=0;for(let x of arr){let u=(x.url||'').split('?')[0];if(u&&current().some(y=>y.url&&y.url.split('?')[0]===u))continue;current().push(x);n++}save();$('msg').textContent=fa(n)+' آگهی جدید اضافه شد؛ موارد تکراری حذف شدند.'}
+$('add').onclick=()=>{let raw=$('paste').value.trim();if(!raw)return;$('paste').value='';addRecords(parseLines(raw))};
+$('newset').onclick=()=>{data.sets.push({name:'جست‌وجوی '+(data.sets.length+1),items:[]});data.active=data.sets.length-1;save();$('msg').textContent='مجموعه جست‌وجوی جدید ساخته شد.'};
+const bookmarklet=`javascript:(()=>{const norm=s=>(s||'').replace(/\\s+/g,' ').trim();const as=[...document.querySelectorAll('a[href]')].filter(a=>/\\/v\\//.test(a.pathname)||/divar\\.ir\\/v\\//.test(a.href));const seen=new Set(),out=[];for(const a of as){const u=new URL(a.href,location.href).href.split('?')[0];if(seen.has(u))continue;seen.add(u);let e=a;for(let i=0;i<5&&e.parentElement;i++){if(norm(e.innerText).length>45)e=e.parentElement;else break}let t=norm(e.innerText||a.innerText);if(t.length>700)t=t.slice(0,700);out.push({url:u,text:t})}const payload=out.map((x,i)=>(i+1)+') '+x.text+'\\n'+x.url).join('\\n\\n');if(!out.length){alert('کارت آگهی قابل تشخیص نبود. صفحه را اسکرول کن یا از روش اشتراک‌گذاری استفاده کن.');return}const done=()=>alert(out.length+' آگهی پیدا شد. متن کپی شد؛ به ابزار تحلیل‌گر برگرد و در کادر ورود بچسبان.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(payload).then(done).catch(()=>prompt('متن را کپی کن:',payload));else prompt('متن را کپی کن:',payload)})();`;
+$('copyBookmark').onclick=async()=>{try{await navigator.clipboard.writeText(bookmarklet);$('msg').textContent='کد بوکمارکلت کپی شد. آن را در آدرس یک بوکمارک Chrome قرار بده.'}catch(e){prompt('کد را انتخاب و کپی کن:',bookmarklet)}};
+function report(){return 'تحلیل آگهی‌های خودرو - '+data.sets[data.active].name+'\\nتعداد: '+current().length+'\\n\\n'+current().map((x,i)=>`${i+1}. ${x.title}\\nقیمت: ${x.price||'نامشخص'} | کارکرد: ${x.km||'نامشخص'} | سال: ${x.year||'نامشخص'}\\nاطلاعات آگهی: ${x.text||''}\\nلینک: ${x.url||'ندارد'}`).join('\\n\\n')+'\\n\\nلطفاً آگهی‌ها را بر اساس ارزش خرید رتبه‌بندی کن؛ داده ناموجود را حدس نزن و موارد ناقص را مشخص کن.'}
+$('copyOut').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('msg').textContent='گزارش کپی شد؛ در ChatGPT بچسبان.'}catch(e){prompt('گزارش را کپی کن:',report())}};
+$('shareOut').onclick=async()=>{if(navigator.share){try{await navigator.share({title:'گزارش آگهی‌های خودرو',text:report()})}catch(e){}}else $('copyOut').click()};
+$('csv').onclick=()=>{let rows=[['عنوان','قیمت','کارکرد','سال','متن آگهی','لینک'],...current().map(x=>[x.title,x.price,x.km,x.year,x.text,x.url])];let csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='divar-listings.csv';a.click();URL.revokeObjectURL(a.href)};
+$('clear').onclick=()=>{if(confirm('همه مجموعه‌ها و آگهی‌ها پاک شوند؟')){data={sets:[{name:'جست‌وجوی ۱',items:[]}],active:0};save()}};
+function render(){$('count').textContent=fa(current().length);$('filters').textContent=fa(data.sets.length);let el=$('items');if(!current().length){el.textContent='هنوز آگهی‌ای ثبت نشده است.';return}el.innerHTML=current().map((x,i)=>`<div class="listing"><strong>${i+1}. ${esc(x.title||'آگهی')}</strong><div><span class="tag">${x.price?esc(x.price)+' تومان':'قیمت نامشخص'}</span><span class="tag">${x.km?esc(x.km)+' کیلومتر':'کارکرد نامشخص'}</span><span class="tag">${x.year?'مدل '+esc(x.year):'سال نامشخص'}</span></div>${x.url?`<a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">بازکردن آگهی</a>`:''}</div>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function handleShare(){let p=new URLSearchParams(location.search),s=[p.get('title'),p.get('text'),p.get('url')].filter(Boolean).join('\\n');if(s){$('paste').value=s;history.replaceState({},'',location.pathname);$('msg').textContent='محتوای اشتراک‌گذاری دریافت شد؛ «افزودن اطلاعات» را بزن.'}}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});handleShare();render();
+</script></body></html>
